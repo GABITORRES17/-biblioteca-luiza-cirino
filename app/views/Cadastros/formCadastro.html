@@ -22,7 +22,7 @@
 
 		<div class="mb-3">
 			<label class="form-label">Senha</label>
-			<input type="text" name="cadastro.senha" value="${c.senha}"
+			<input type="password" name="cadastro.senha" value="${c.senha}"
 				class="form-control #{ifError 'cadastro.senha'}is-invalid#{/ifError}" placeholder="Senha" />
 			<div class="invalid-feedback">#{error 'cadastro.senha' /}</div>
 		</div>
