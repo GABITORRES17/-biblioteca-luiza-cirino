@@ -58,7 +58,7 @@
 
 	<div class="mb-3">
 		<label class="form-label">Cópias</label>
-		<input type="text" name="livro.quantidade" value="${l.quantidade}"
+		<input type="number" min="1" name="livro.quantidade" value="${l.quantidade}"
 			class="form-control #{ifError 'livro.quantidade'}is-invalid#{/ifError}" />
 		<div class="invalid-feedback">#{error 'livro.quantidade' /}</div>
 	</div>

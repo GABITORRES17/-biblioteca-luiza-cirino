@@ -1,6 +1,7 @@
 package Job;
 
 import models.Cadastro;
+import play.libs.Crypto;
 import models.Emprestimo;
 import models.Genero;
 import models.Livro;
@@ -111,12 +112,12 @@ public class Inicializador extends Job {
             if (Cadastro.count() == 0) {
                 Cadastro gabi = new Cadastro();
                 gabi.nome = "GABI";
-                gabi.senha = "1234";
+                gabi.senha = Crypto.passwordHash("1234");
                 gabi.save();
 
                 Cadastro bibliotecaria = new Cadastro();
                 bibliotecaria.nome = "BIBLIO";
-                bibliotecaria.senha = "1234";
+                bibliotecaria.senha = Crypto.passwordHash("1234");
                 bibliotecaria.perfil = Perfil.BIBLIOTECARIO;
                 bibliotecaria.save();
             }
@@ -538,7 +539,7 @@ public class Inicializador extends Job {
         if (aluno == null) {
             aluno = new Cadastro();
             aluno.nome = nome;
-            aluno.senha = "1234";
+            aluno.senha = Crypto.passwordHash("1234");
             aluno.perfil = Perfil.ALUNO;
             aluno.turma = Turma.find("turma = ?1", nomeTurma).first();
             aluno.save();

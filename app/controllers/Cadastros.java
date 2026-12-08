@@ -12,6 +12,7 @@ import models.Perfil;
 import models.Status;
 import models.Turma;
 import play.data.validation.Valid;
+import play.libs.Crypto;
 import play.mvc.Before;
 import play.mvc.Controller;
 import play.mvc.With;
@@ -74,7 +75,8 @@ public class Cadastros extends Controller{
 
 	    Cadastro novo = new Cadastro();
 	    novo.nome = cadastro.nome.toUpperCase();
-	    novo.senha = cadastro.senha.toLowerCase();
+	    novo.senha = Crypto.passwordHash(cadastro.senha);
+	    novo.perfil = Perfil.ALUNO;
 	    novo.turma = cadastro.turma;
 	    novo.save();
 

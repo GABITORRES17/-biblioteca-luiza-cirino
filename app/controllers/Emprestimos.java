@@ -101,6 +101,22 @@ public class Emprestimos extends Controller{
 		Emprestimo.recalcular(e.livro);
 		Emprestimo.recalcular(livroAntigo);
 
+		Livro livro = Livro.findById(livroId);
+		Cadastro aluno = Cadastro.findById(alunoId);
+		if (livro == null || aluno == null) {
+		    flash.error("Aluno ou livro inválido.");
+		    form(id);
+		}
+		if (id == null && dataDevolucao == null) {
+		    if (livro.emprestados >= livro.quantidade) {
+		        flash.error("Não há exemplar disponível de \"" + livro.titulo + "\".");
+		        form(id);
+		    }
+		    if (Emprestimo.count("aluno = ?1 and livro = ?2 and dataDevolucao is null", aluno, livro) > 0) {
+		        flash.error("Este aluno já está com este livro.");
+		        form(id);
+		    }
+		}
 		flash.success("Empréstimo salvo!");
 		listar();
 	}

@@ -8,6 +8,7 @@ import javax.persistence.ManyToOne;
 import play.data.validation.MinSize;
 import play.data.validation.Required;
 import play.db.jpa.Model;
+import play.libs.Crypto;
 
 @Entity
 public class Cadastro extends Model {
@@ -20,7 +21,7 @@ public class Cadastro extends Model {
 	@MinSize(4)
 	public String senha;
 	
-	@ManyToOne
+	@Required @ManyToOne
 	public Turma turma;
 
 	@Enumerated(EnumType.STRING)
@@ -39,7 +40,7 @@ public class Cadastro extends Model {
 			return null;
 		}
 		return Cadastro.find("nome = ?1 and senha = ?2 and status = ?3",
-				login.toUpperCase(), senha.toLowerCase(), Status.ATIVO).first();
+				login.toUpperCase(), Crypto.passwordHash(senha), Status.ATIVO).first();
 	}
 
 }

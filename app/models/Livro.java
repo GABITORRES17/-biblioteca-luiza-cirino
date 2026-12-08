@@ -40,7 +40,7 @@ public class Livro extends Model{
     public boolean disponivel;
     public int emprestados;
 
-    @ManyToOne
+    @Required @ManyToOne
     public Genero genero;
     
     @Enumerated(EnumType.STRING)

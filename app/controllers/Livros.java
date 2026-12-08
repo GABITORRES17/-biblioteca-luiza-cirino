@@ -67,6 +67,12 @@ public class Livros extends Controller {
             List<Genero> generos = Genero.findAll();
             renderTemplate("Livros/form.html", l, generos);
         }
+        long repetido = Livro.count("upper(titulo) = ?1 and lower(autor) = ?2 and status = ?3 and id != ?4",
+    	        livro.titulo.toUpperCase(), livro.autor.toLowerCase(), Status.ATIVO,
+    	        livro.id == null ? -1L : livro.id);
+    	if (repetido > 0) {
+    	    validation.addError("livro.titulo", "Já existe um livro com este título e autor");
+    	}
 
         livro.titulo = livro.titulo.toUpperCase();
         livro.autor = livro.autor.toLowerCase();
@@ -130,5 +136,20 @@ public class Livros extends Controller {
 		
 		response.setContentTypeIfNotSet(l.capa.type());
 		renderBinary(l.capa.get());
+	}
+	
+	public static void buscarJson(String termo) {
+	    List<Livro> achados;
+	    if (termo == null || termo.trim().isEmpty()) {
+	        achados = Livro.find("status = ?1", Status.ATIVO).fetch();
+	    } else {
+	        achados = Livro.find("status = ?1 and (lower(titulo) like ?2 or lower(autor) like ?2)",
+	                Status.ATIVO, "%" + termo.trim().toLowerCase() + "%").fetch();
+	    }
+	    List<Long> ids = new ArrayList<Long>();
+	    for (Livro l : achados) {
+	        ids.add(l.id);
+	    }
+	    renderJSON(ids);
 	}
 }
