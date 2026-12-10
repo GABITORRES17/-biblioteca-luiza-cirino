@@ -28,6 +28,12 @@
 	</div>
 #{/if}
 
+#{if flash.success}
+<div class="alert alert-success" role="alert">
+	<i class="fas fa-check-circle me-2"></i> ${flash.success}
+</div>
+#{/if}
+
 <!-- 
     LISTA DE ALUNOS - Cada livro agora é exibido em um "card" do Bootstrap,
     em vez de parágrafos soltos. Isso deixa a leitura mais organizada.
@@ -51,6 +57,12 @@
 					   		<i class="fas fa-trash me-1"></i> Remover
 					   </button>
 					</form>
+					<form action="@{Cadastros.redefinirSenha(c.id)}" method="post" class="d-inline">
+	<button type="submit" class="btn btn-outline-warning btn-sm"
+		onclick="return confirm('Gerar uma nova senha para ${c.nome}?');">
+		<i class="fas fa-key me-1"></i> Redefinir senha
+	</button>
+</form>
 				</div>
 		</div>
 	</div>

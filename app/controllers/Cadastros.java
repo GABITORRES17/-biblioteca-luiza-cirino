@@ -60,6 +60,21 @@ public class Cadastros extends Controller{
 	    render(cadastros, t);
 	}
 	
+	@Bibliotecario
+	public static void redefinirSenha(Long id) {
+		Cadastro aluno = Cadastro.findById(id);
+		notFoundIfNull(aluno);
+
+		// Senha temporária de 6 dígitos
+		String temporaria = String.valueOf(100000 + new java.util.Random().nextInt(900000));
+		aluno.senha = Crypto.passwordHash(temporaria);
+		aluno.save();
+
+		flash.success("Nova senha de " + aluno.nome + ": " + temporaria
+				+ " (anote e entregue ao aluno; ela não será mostrada de novo).");
+		listar(null);
+	}
+	
 	@Publico
 	public static void salvar(@Valid Cadastro cadastro) {
 	    if (cadastro.nome != null
