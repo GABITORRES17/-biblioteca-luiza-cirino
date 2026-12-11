@@ -1,6 +1,12 @@
 #{extends 'main.html' /}
 #{set title:'Empréstimo' /}
 
+#{if flash.error}
+<div class="alert alert-danger" role="alert">
+	<i class="fas fa-exclamation-circle me-2"></i> ${flash.error}
+</div>
+#{/if}
+
 <form action="@{Emprestimos.salvar()}" method="post" class="card card-shadow p-4" id="formEmprestimo">
 
 	<input type="hidden" name="id" value="${e.id}" />

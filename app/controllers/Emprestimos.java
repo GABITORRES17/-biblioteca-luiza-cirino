@@ -85,22 +85,6 @@ public class Emprestimos extends Controller{
 			flash.error("A devolução não pode ser antes do empréstimo.");
 			form(id);
 		}
-
-		Emprestimo e = new Emprestimo();
-		if (id != null) {
-			e = Emprestimo.findById(id);
-		}
-		Livro livroAntigo = e.livro;
-
-		e.aluno = Cadastro.findById(alunoId);
-		e.livro = Livro.findById(livroId);
-		e.dataEmprestimo = dataEmprestimo;
-		e.dataDevolucao = dataDevolucao;
-		e.save();
-
-		Emprestimo.recalcular(e.livro);
-		Emprestimo.recalcular(livroAntigo);
-
 		Livro livro = Livro.findById(livroId);
 		Cadastro aluno = Cadastro.findById(alunoId);
 		if (livro == null || aluno == null) {
@@ -117,6 +101,22 @@ public class Emprestimos extends Controller{
 		        form(id);
 		    }
 		}
+
+		Emprestimo e = new Emprestimo();
+		if (id != null) {
+			e = Emprestimo.findById(id);
+		}
+		Livro livroAntigo = e.livro;
+
+		e.aluno = Cadastro.findById(alunoId);
+		e.livro = Livro.findById(livroId);
+		e.dataEmprestimo = dataEmprestimo;
+		e.dataDevolucao = dataDevolucao;
+		e.save();
+
+		Emprestimo.recalcular(e.livro);
+		Emprestimo.recalcular(livroAntigo);
+
 		flash.success("Empréstimo salvo!");
 		listar();
 	}
